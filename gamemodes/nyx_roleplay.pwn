@@ -118,7 +118,7 @@ stock NYX_CreateAuthDraws(playerid)
     PlayerTextDrawUseBox(playerid, NYX_TD_Back[playerid], 1);
     PlayerTextDrawBoxColor(playerid, NYX_TD_Back[playerid], 0x101018EE);
 
-    NYX_TD_Title[playerid] = CreatePlayerTextDraw(playerid, 320.0, 85.0, "NYX ROLEPLAY");
+    NYX_TD_Title[playerid] = CreatePlayerTextDraw(playerid, 320.0, 85.0, "NYX CITY");
     PlayerTextDrawAlignment(playerid, NYX_TD_Title[playerid], 2);
     PlayerTextDrawLetterSize(playerid, NYX_TD_Title[playerid], 0.55, 2.0);
     PlayerTextDrawColor(playerid, NYX_TD_Title[playerid], AUTH_COLOR);
@@ -225,7 +225,7 @@ stock NYX_ShowRegisterConfig(playerid)
     else format(email, sizeof email, "Opcional - recomendado");
     format(list, sizeof list, "1: Modo de luta - %s\n2: Idade - %s\n3: Cidade onde quer nascer - %s\n4: Discord - %s\n5: E-mail - %s\n6: Terminar\n7: Sair", fight, age, city, discord, email);
     NYX_AuthDialogOpen[playerid] = true;
-    return ShowPlayerDialog(playerid, D_REGISTER_CONFIG, DIALOG_STYLE_LIST, "NYX ROLEPLAY | REGISTRO", list, "SELECIONAR", "SAIR");
+    return ShowPlayerDialog(playerid, D_REGISTER_CONFIG, DIALOG_STYLE_LIST, "NYX CITY | REGISTRO", list, "SELECIONAR", "SAIR");
 }
 
 stock NYX_FinishRegistration(playerid)
@@ -242,7 +242,7 @@ stock NYX_FinishRegistration(playerid)
     NYX_Player[playerid][NYX_Logged] = 1;
     NYX_AuthRegister[playerid] = false;
     NYX_HideAuthScreen(playerid);
-    SendClientMessage(playerid, AUTH_GREEN, "CONTA CRIADA OFICIALMENTE. Bem-vindo ao NYX ROLEPLAY!");
+    SendClientMessage(playerid, AUTH_GREEN, "CONTA CRIADA OFICIALMENTE. Bem-vindo ao NYX CITY!");
     SpawnPlayer(playerid);
     return 1;
 }
@@ -274,7 +274,7 @@ public OnGameModeInit()
     NYX_AccountsInit();
     NYX_ProfileInit();
     SetTimer("NYX_AutoSave", 120000, true);
-    Create3DTextLabel("{8B5CF6}NYX ROLEPLAY\n{FFFFFF}Prefeitura / Centro", COLOR_WHITE, NYX_SPAWN_X, NYX_SPAWN_Y, 21.0, 30.0, 0, 1);
+    Create3DTextLabel("{8B5CF6}NYX CITY\n{FFFFFF}Prefeitura / Centro", COLOR_WHITE, NYX_SPAWN_X, NYX_SPAWN_Y, 21.0, 30.0, 0, 1);
     Create3DTextLabel("{8B5CF6}HOSPITAL CENTRAL NYX", COLOR_WHITE, 1520.0, -1675.0, 15.0, 30.0, 0, 1);
     Create3DTextLabel("{8B5CF6}DELEGACIA CENTRAL NYX", COLOR_WHITE, 1550.0, -1600.0, 15.0, 30.0, 0, 1);
     print("[NYX] GameMode completa consolidada: autenticacao + perfil + empregos + orgs + NCoins + casamento + mundo + propriedades + mobile.");
@@ -352,7 +352,7 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
     {
         NYX_AuthDialogOpen[playerid] = true;
         return ShowPlayerDialog(playerid, D_AUTH_PASSWORD, DIALOG_STYLE_PASSWORD,
-            NYX_AuthRegister[playerid] ? "NYX ROLEPLAY | SENHA" : "NYX ROLEPLAY | LOGIN",
+            NYX_AuthRegister[playerid] ? "NYX CITY | SENHA" : "NYX CITY | LOGIN",
             NYX_AuthRegister[playerid] ? "Digite uma senha para sua conta.\nMinimo: 6 caracteres." : "Digite a senha da sua conta NYX.",
             NYX_AuthRegister[playerid] ? "CONTINUAR" : "ENTRAR", "FECHAR");
     }
@@ -365,7 +365,7 @@ public OnPlayerClickPlayerTextDraw(playerid, PlayerText:playertextid)
             return NYX_ShowRegisterConfig(playerid);
         }
         NYX_AuthDialogOpen[playerid] = true;
-        return ShowPlayerDialog(playerid, D_AUTH_PASSWORD, DIALOG_STYLE_PASSWORD, "NYX ROLEPLAY | LOGIN", "Digite a senha da sua conta NYX.", "ENTRAR", "FECHAR");
+        return ShowPlayerDialog(playerid, D_AUTH_PASSWORD, DIALOG_STYLE_PASSWORD, "NYX CITY | LOGIN", "Digite a senha da sua conta NYX.", "ENTRAR", "FECHAR");
     }
     return 1;
 }
@@ -383,7 +383,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 if (strlen(inputtext) < 6)
                 {
                     NYX_AuthDialogOpen[playerid] = true;
-                    return ShowPlayerDialog(playerid, D_AUTH_PASSWORD, DIALOG_STYLE_PASSWORD, "NYX ROLEPLAY | SENHA", "Senha invalida. Minimo de 6 caracteres.", "CONTINUAR", "FECHAR");
+                    return ShowPlayerDialog(playerid, D_AUTH_PASSWORD, DIALOG_STYLE_PASSWORD, "NYX CITY | SENHA", "Senha invalida. Minimo de 6 caracteres.", "CONTINUAR", "FECHAR");
                 }
                 format(NYX_AuthPassword[playerid], sizeof NYX_AuthPassword[], "%s", inputtext);
                 NYX_AuthPasswordOK[playerid] = true;
@@ -399,11 +399,11 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if (!NYX_CheckPassword(playerid, inputtext))
             {
                 NYX_AuthDialogOpen[playerid] = true;
-                return ShowPlayerDialog(playerid, D_AUTH_PASSWORD, DIALOG_STYLE_PASSWORD, "NYX ROLEPLAY | LOGIN", "Senha incorreta.", "ENTRAR", "FECHAR");
+                return ShowPlayerDialog(playerid, D_AUTH_PASSWORD, DIALOG_STYLE_PASSWORD, "NYX CITY | LOGIN", "Senha incorreta.", "ENTRAR", "FECHAR");
             }
             NYX_Player[playerid][NYX_Logged] = 1;
             NYX_HideAuthScreen(playerid);
-            SendClientMessage(playerid, AUTH_GREEN, "Login realizado. Bem-vindo ao NYX ROLEPLAY!");
+            SendClientMessage(playerid, AUTH_GREEN, "Login realizado. Bem-vindo ao NYX CITY!");
             SpawnPlayer(playerid);
             return 1;
         }
@@ -415,27 +415,27 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
                 case 0:
                 {
                     NYX_AuthDialogOpen[playerid] = true;
-                    return ShowPlayerDialog(playerid, D_FIGHT_MODE, DIALOG_STYLE_LIST, "NYX | MODO DE LUTA", "Normal\nBoxing", "SELECIONAR", "VOLTAR");
+                    return ShowPlayerDialog(playerid, D_FIGHT_MODE, DIALOG_STYLE_LIST, "NYX CITY | MODO DE LUTA", "Normal\nBoxing", "SELECIONAR", "VOLTAR");
                 }
                 case 1:
                 {
                     NYX_AuthDialogOpen[playerid] = true;
-                    return ShowPlayerDialog(playerid, D_AGE, DIALOG_STYLE_INPUT, "NYX | IDADE", "Digite a idade.\nPermitido: 13 a 100 anos.", "SALVAR", "VOLTAR");
+                    return ShowPlayerDialog(playerid, D_AGE, DIALOG_STYLE_INPUT, "NYX CITY | IDADE", "Digite a idade.\nPermitido: 13 a 100 anos.", "SALVAR", "VOLTAR");
                 }
                 case 2:
                 {
                     NYX_AuthDialogOpen[playerid] = true;
-                    return ShowPlayerDialog(playerid, D_CITY, DIALOG_STYLE_LIST, "NYX | CIDADE", "Los Santos\nLas Venturas\nSan Fierro", "SELECIONAR", "VOLTAR");
+                    return ShowPlayerDialog(playerid, D_CITY, DIALOG_STYLE_LIST, "NYX CITY | CIDADE", "Los Santos\nLas Venturas\nSan Fierro", "SELECIONAR", "VOLTAR");
                 }
                 case 3:
                 {
                     NYX_AuthDialogOpen[playerid] = true;
-                    return ShowPlayerDialog(playerid, D_DISCORD, DIALOG_STYLE_INPUT, "NYX | DISCORD (OPCIONAL)", "Opcional. Recomendamos informar para proteger e recuperar a conta.", "SALVAR", "VOLTAR");
+                    return ShowPlayerDialog(playerid, D_DISCORD, DIALOG_STYLE_INPUT, "NYX CITY | DISCORD (OPCIONAL)", "Opcional. Recomendamos informar para proteger e recuperar a conta.", "SALVAR", "VOLTAR");
                 }
                 case 4:
                 {
                     NYX_AuthDialogOpen[playerid] = true;
-                    return ShowPlayerDialog(playerid, D_EMAIL, DIALOG_STYLE_INPUT, "NYX | E-MAIL (OPCIONAL)", "Opcional. Recomendamos informar para proteger e recuperar a conta.", "SALVAR", "VOLTAR");
+                    return ShowPlayerDialog(playerid, D_EMAIL, DIALOG_STYLE_INPUT, "NYX CITY | E-MAIL (OPCIONAL)", "Opcional. Recomendamos informar para proteger e recuperar a conta.", "SALVAR", "VOLTAR");
                 }
                 case 5: return NYX_FinishRegistration(playerid);
                 case 6: return Kick(playerid);
@@ -455,7 +455,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if (age < 13 || age > 100)
             {
                 NYX_AuthDialogOpen[playerid] = true;
-                return ShowPlayerDialog(playerid, D_AGE, DIALOG_STYLE_INPUT, "NYX | IDADE", "Idade invalida. Digite entre 13 e 100.", "SALVAR", "VOLTAR");
+                return ShowPlayerDialog(playerid, D_AGE, DIALOG_STYLE_INPUT, "NYX CITY | IDADE", "Idade invalida. Digite entre 13 e 100.", "SALVAR", "VOLTAR");
             }
             NYX_ProfileAge[playerid] = age;
             return NYX_ShowRegisterConfig(playerid);
@@ -488,10 +488,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         }
         case D_JOBS:
         {
-            if (!response || listitem < 1 || listitem >= NYX_JOB_COUNT) return 1;
-            NYX_PlayerJob[playerid] = listitem;
+            if (!response || listitem < 0 || listitem >= NYX_JOB_COUNT - 1) return 1;
+            NYX_PlayerJob[playerid] = listitem + 1;
             new msg[128];
-            format(msg, sizeof msg, "Emprego: %s | pagamento: $%d. Use /trabalhar.", NYX_JobName[listitem], NYX_JobPay[listitem]);
+            format(msg, sizeof msg, "Emprego: %s | pagamento por rota: $%d. Use /trabalhar.", NYX_JobName[NYX_PlayerJob[playerid]], NYX_JobPay[NYX_PlayerJob[playerid]]);
             return SendClientMessage(playerid, AUTH_GREEN, msg);
         }
         case D_ORGS:
@@ -499,7 +499,7 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
             if (!response || !NYX_IsValidOrg(listitem)) return 1;
             new info[320];
             format(info, sizeof info, "Organizacao: %s\nStatus: %s\nCargos: 1-%d", NYX_OrgName[listitem], NYX_OrgActive[listitem] ? "ATIVA" : "OFFLINE", NYX_MAX_RANKS);
-            return ShowPlayerDialog(playerid, D_HELP, DIALOG_STYLE_MSGBOX, "NYX | ORGANIZACAO", info, "OK", "");
+            return ShowPlayerDialog(playerid, D_HELP, DIALOG_STYLE_MSGBOX, "NYX CITY | ORGANIZACAO", info, "OK", "");
         }
     }
     return 1;
@@ -513,7 +513,7 @@ stock NYX_ShowJobs(playerid)
         format(line, sizeof line, "%d. %s | $%d\n", i, NYX_JobName[i], NYX_JobPay[i]);
         strcat(list, line, sizeof list);
     }
-    return ShowPlayerDialog(playerid, D_JOBS, DIALOG_STYLE_LIST, "NYX | EMPREGOS", list, "ESCOLHER", "FECHAR");
+    return ShowPlayerDialog(playerid, D_JOBS, DIALOG_STYLE_LIST, "NYX CITY | EMPREGOS", list, "ESCOLHER", "FECHAR");
 }
 
 stock NYX_StartJob(playerid)
@@ -521,23 +521,35 @@ stock NYX_StartJob(playerid)
     new job = NYX_PlayerJob[playerid];
     if (job < 1 || job >= NYX_JOB_COUNT) return SendClientMessage(playerid, AUTH_RED, "Escolha um emprego em /empregos.");
     if (NYX_JobRunning[playerid]) return SendClientMessage(playerid, AUTH_RED, "Voce ja esta trabalhando.");
+    if (NYX_JobVehicleId[playerid] != INVALID_VEHICLE_ID)
+    {
+        DestroyVehicle(NYX_JobVehicleId[playerid]);
+        NYX_JobVehicleId[playerid] = INVALID_VEHICLE_ID;
+    }
     NYX_JobRunning[playerid] = true;
+    NYX_JobDestinationReached[playerid] = false;
     if (NYX_JobVehicle[job] > 0)
     {
-        NYX_JobVehicleId[playerid] = CreateVehicle(NYX_JobVehicle[job], NYX_JobPoint[job][0], NYX_JobPoint[job][1], NYX_JobPoint[job][2], 0.0, -1, -1, 300);
-        PutPlayerInVehicle(playerid, NYX_JobVehicleId[playerid], 0);
+        new Float:x, Float:y, Float:z, Float:a;
+        GetPlayerPos(playerid, x, y, z);
+        GetPlayerFacingAngle(playerid, a);
+        NYX_JobVehicleId[playerid] = CreateVehicle(NYX_JobVehicle[job], x + 3.0, y + 3.0, z, a, -1, -1, 300);
+        if (NYX_JobVehicleId[playerid] != INVALID_VEHICLE_ID)
+            PutPlayerInVehicle(playerid, NYX_JobVehicleId[playerid], 0);
     }
     SetPlayerCheckpoint(playerid, NYX_JobPoint[job][0] + 25.0, NYX_JobPoint[job][1] + 25.0, NYX_JobPoint[job][2], 5.0);
-    return SendClientMessage(playerid, AUTH_GREEN, "Trabalho iniciado. Siga o GPS.");
+    return SendClientMessage(playerid, AUTH_GREEN, "Trabalho iniciado. Alcance o checkpoint marcado para receber.");
 }
 
 stock NYX_ConcludeJob(playerid)
 {
     if (!NYX_JobRunning[playerid]) return SendClientMessage(playerid, AUTH_RED, "Nenhum servico em andamento.");
+    if (!NYX_JobDestinationReached[playerid]) return SendClientMessage(playerid, AUTH_RED, "Voce precisa alcancar o destino antes de receber.");
     new job = NYX_PlayerJob[playerid], pay = NYX_JobPay[job];
     GivePlayerMoney(playerid, pay);
     NYX_Player[playerid][NYX_Money] = GetPlayerMoney(playerid);
     NYX_JobRunning[playerid] = false;
+    NYX_JobDestinationReached[playerid] = false;
     DisablePlayerCheckpoint(playerid);
     if (NYX_JobVehicleId[playerid] != INVALID_VEHICLE_ID)
     {
@@ -546,6 +558,7 @@ stock NYX_ConcludeJob(playerid)
         NYX_JobVehicleId[playerid] = INVALID_VEHICLE_ID;
     }
     new msg[96]; format(msg, sizeof msg, "Servico concluido! +$%d", pay);
+    NYX_SaveAccount(playerid);
     return SendClientMessage(playerid, AUTH_GREEN, msg);
 }
 
@@ -568,7 +581,8 @@ public OnPlayerEnterCheckpoint(playerid)
     if (NYX_JobRunning[playerid])
     {
         DisablePlayerCheckpoint(playerid);
-        SendClientMessage(playerid, AUTH_GREEN, "Destino alcancado. Use /concluir.");
+        NYX_JobDestinationReached[playerid] = true;
+        SendClientMessage(playerid, AUTH_GREEN, "Destino alcancado. Use /concluir para receber.");
     }
     return 1;
 }
@@ -584,7 +598,7 @@ public OnPlayerCommandText(playerid, cmdtext[])
             format(line, sizeof line, "[%s] %s\n", NYX_OrgActive[i] ? "ATIVA" : "OFFLINE", NYX_OrgName[i]);
             strcat(list, line, sizeof list);
         }
-        return ShowPlayerDialog(playerid, D_ORGS, DIALOG_STYLE_LIST, "NYX | ORGANIZACOES", list, "VER", "FECHAR");
+        return ShowPlayerDialog(playerid, D_ORGS, DIALOG_STYLE_LIST, "NYX CITY | ORGANIZACOES", list, "VER", "FECHAR");
     }
     if (!strcmp(cmdtext, "/empregos", true)) return NYX_ShowJobs(playerid);
     if (!strcmp(cmdtext, "/trabalhar", true)) return NYX_StartJob(playerid);
@@ -593,14 +607,14 @@ public OnPlayerCommandText(playerid, cmdtext[])
     if (!strcmp(cmdtext, "/imoveis", true)) return NYX_ShowProperties(playerid);
     if (!strcmp(cmdtext, "/leilao", true)) return NYX_ShowAuction(playerid);
     if (!strcmp(cmdtext, "/familias", true)) return NYX_ShowFamilies(playerid);
-    if (!strcmp(cmdtext, "/skin", true)) return ShowPlayerDialog(playerid, D_SKINS, DIALOG_STYLE_INPUT, "NYX | SKINS", "Digite o ID da skin (0-311).", "USAR", "FECHAR");
+    if (!strcmp(cmdtext, "/skin", true)) return ShowPlayerDialog(playerid, D_SKINS, DIALOG_STYLE_INPUT, "NYX CITY | SKINS", "Digite o ID da skin (0-311).", "USAR", "FECHAR");
     if (!strcmp(cmdtext, "/status", true))
     {
         new job[48], org[64], msg[256];
         NYX_GetJobName(NYX_PlayerJob[playerid], job, sizeof job);
         format(org, sizeof org, "Civil");
         if (NYX_IsValidOrg(NYX_Player[playerid][NYX_Org])) format(org, sizeof org, "%s", NYX_OrgName[NYX_Player[playerid][NYX_Org]]);
-        format(msg, sizeof msg, "NYX | Dinheiro: $%d | NCoins: %d | Skin: %d | Emprego: %s | Org: %s", GetPlayerMoney(playerid), NYX_Player[playerid][NYX_NCoins], NYX_Player[playerid][NYX_Skin], job, org);
+        format(msg, sizeof msg, "NYX CITY | Dinheiro: $%d | NCoins: %d | Skin: %d | Emprego: %s | Org: %s", GetPlayerMoney(playerid), NYX_Player[playerid][NYX_NCoins], NYX_Player[playerid][NYX_Skin], job, org);
         return SendClientMessage(playerid, COLOR_WHITE, msg);
     }
     if (!strcmp(cmdtext, "/ncoins", true))
@@ -617,13 +631,13 @@ public OnPlayerCommandText(playerid, cmdtext[])
         return SendClientMessage(playerid, COLOR_WHITE, payload);
     }
     if (!strcmp(cmdtext, "/casamento", true)) return NYX_MarriageExplain(playerid);
-    if (!strcmp(cmdtext, "/loja", true)) return ShowPlayerDialog(playerid, D_STORE, DIALOG_STYLE_MSGBOX, "NYX | NCOINS", "Moeda premium NYX.\nSkins premium podem usar NCoins.", "OK", "");
+    if (!strcmp(cmdtext, "/loja", true)) return ShowPlayerDialog(playerid, D_STORE, DIALOG_STYLE_MSGBOX, "NYX CITY | NCOINS", "Moeda premium NYX.\nSkins premium podem usar NCoins.", "OK", "");
     if (!strcmp(cmdtext, "/gps", true))
     {
         SetPlayerCheckpoint(playerid, NYX_SPAWN_X, NYX_SPAWN_Y, NYX_SPAWN_Z, 4.0);
         return SendClientMessage(playerid, AUTH_GREEN, "GPS marcado: Centro NYX.");
     }
     if (!strcmp(cmdtext, "/ajuda", true))
-        return ShowPlayerDialog(playerid, D_HELP, DIALOG_STYLE_MSGBOX, "NYX | AJUDA", "/empregos /trabalhar /concluir\n/orgs /status /skin /mobileinfo\n/lanchonetes /imoveis /leilao /familias\n/ncoins /loja /mundo /gps\n/casamento /ajuda", "FECHAR", "");
+        return ShowPlayerDialog(playerid, D_HELP, DIALOG_STYLE_MSGBOX, "NYX CITY | AJUDA", "/empregos /trabalhar /concluir\n/orgs /status /skin /mobileinfo\n/lanchonetes /imoveis /leilao /familias\n/ncoins /loja /mundo /gps\n/casamento /ajuda", "FECHAR", "");
     return 0;
 }
