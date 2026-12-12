@@ -3,7 +3,7 @@
 #endif
 #define _NYX_CONFIG_INCLUDED
 
-#define NYX_SERVER_NAME "NYX ROLEPLAY"
+#define NYX_SERVER_NAME "NYX CITY"
 #define NYX_VERSION "1.2.0"
 #define NYX_SPAWN_X 1481.0
 #define NYX_SPAWN_Y -1771.0
