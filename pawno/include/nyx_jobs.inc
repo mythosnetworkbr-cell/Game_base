@@ -7,6 +7,9 @@
 #define NYX_JOB_FINISH_RADIUS 8.0
 #define NYX_JOB_COOLDOWN_SECONDS 15
 
+// Cada rota so pode ser paga depois que o jogador alcancar o checkpoint.
+new bool:NYX_JobDestinationReached[MAX_PLAYERS];
+
 new const NYX_JobName[NYX_JOB_COUNT][] = {
     "Desempregado", "Taxista", "Entregador", "Caminhoneiro", "Lixeiro",
     "Motorista de Onibus", "Pescador", "Agricultor", "Mecanico Civil", "Reporter",
@@ -61,6 +64,7 @@ stock NYX_ResetJob(playerid)
 {
     NYX_PlayerJob[playerid] = 0;
     NYX_JobRunning[playerid] = false;
+    NYX_JobDestinationReached[playerid] = false;
     NYX_JobVehicleId[playerid] = INVALID_VEHICLE_ID;
     NYX_JobLastFinish[playerid] = 0;
     return 1;
